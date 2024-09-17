@@ -118,9 +118,36 @@ def train_model(config):
     return model, history, class_names
 
 
-def main():
-    with open("configs/default.yaml", "r", encoding="utf-8") as f:
+def parse_args():
+    parser = argparse.ArgumentParser(description="Fine-tune a ResNet-18 image classifier")
+    parser.add_argument("--config", default="configs/default.yaml")
+    parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--data-root", default=None)
+    parser.add_argument("--output-dir", default=None)
+    parser.add_argument("--no-pretrained", action="store_true")
+    return parser.parse_args()
+
+
+def load_config(args):
+    with open(args.config, "r", encoding="utf-8") as f:
         config = yaml.safe_load(f)
+    if args.epochs is not None:
+        config["train"]["epochs"] = args.epochs
+    if args.batch_size is not None:
+        config["data"]["batch_size"] = args.batch_size
+    if args.data_root is not None:
+        config["data"]["root"] = args.data_root
+    if args.output_dir is not None:
+        config["train"]["checkpoint_dir"] = args.output_dir
+    if args.no_pretrained:
+        config["model"]["pretrained"] = False
+    return config
+
+
+def main():
+    args = parse_args()
+    config = load_config(args)
     model, history, class_names = train_model(config)
     print("classes:", class_names)
     print(f"finished {len(history)} epochs; best val acc={max(h['val_acc'] for h in history):.4f}")

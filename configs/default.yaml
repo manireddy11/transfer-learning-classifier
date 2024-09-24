@@ -3,17 +3,18 @@ data:
   root: data/sample_dataset
   image_size: 224
   val_ratio: 0.2
-  batch_size: 16
+  batch_size: 32
   num_workers: 2
 model:
   architecture: resnet18
   pretrained: true
   freeze_backbone: true
 train:
-  epochs: 6
+  epochs: 10
   lr_head: 0.001
   lr_finetune: 0.0001
   weight_decay: 0.0001
   device: auto
   checkpoint_dir: checkpoints
-  unfreeze_at_epoch: 4
+  unfreeze_at_epoch: 5
+  label_smoothing: 0.1

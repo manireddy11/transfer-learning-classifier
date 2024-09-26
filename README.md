@@ -40,3 +40,11 @@ pytest -q
 
 Arrange images as `data/my_dataset/<class_name>/*.jpg` and update
 `data.root` in `configs/default.yaml`, or pass `--data-root`.
+
+## Results
+
+See [docs/experiments.md](docs/experiments.md) for the experiment log.
+
+## License
+
+MIT
